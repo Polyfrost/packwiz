@@ -15,7 +15,7 @@ type ghApiClient struct {
 	httpClient *http.Client
 }
 
-var ghDefaultClient = ghApiClient{&http.Client{}}
+var ghDefaultClient = ghApiClient{&http.Client{Transport: core.RetryTransport{Base: http.DefaultTransport}}}
 
 func (c *ghApiClient) makeGet(url string) (*http.Response, error) {
 	ghApiToken := viper.GetString("github.token")

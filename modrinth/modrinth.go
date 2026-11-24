@@ -24,7 +24,7 @@ var modrinthCmd = &cobra.Command{
 	Short:   "Manage modrinth-based mods",
 }
 
-var mrDefaultClient = modrinthApi.NewClient(&http.Client{})
+var mrDefaultClient = modrinthApi.NewClient(&http.Client{Transport: core.RetryTransport{Base: http.DefaultTransport}})
 
 func init() {
 	cmd.Add(modrinthCmd)
